@@ -1,0 +1,13 @@
+{
+  "name": "performance-live-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vercel Hobby compatible Live Activity scheduler for SchoolLife.",
+  "type": "commonjs",
+  "scripts": {
+    "check": "node --check api/health.js && node --check api/cron/run.js && node --check api/devices/register.js && node --check api/live-activities/token.js && node --check api/reminders/upsert.js && node --check api/reminders/delete.js && node --check api/groups.js && node --check lib/apns.js && node --check lib/blob-state.js && node --check lib/grouping.js && node --check lib/job-runner.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.3.0"
+  }
+}
