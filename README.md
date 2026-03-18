@@ -5,15 +5,15 @@ SchoolLife 수행평가 Live Activity 서버의 `Vercel Hobby` 버전입니다.
 이 버전은 상주 서버 대신 다음 구성을 사용합니다.
 
 - Vercel Functions
-- Vercel Cron (`/api/cron/run`, 1분마다)
+- GitHub Actions가 `/api/cron/run` 호출
 - Vercel Blob Private Store
 
-Vercel 공식 문서 기준으로 Cron Jobs는 모든 플랜에서 사용 가능하고, Blob도 모든 플랜에서 사용 가능합니다. 또한 private Blob은 민감한 데이터를 저장할 수 있고 `get()`으로 함수 안에서 읽어올 수 있습니다.
+Vercel 공식 문서 기준으로 Blob은 모든 플랜에서 사용 가능하고, private Blob은 민감한 데이터를 저장할 수 있으며 `get()`으로 함수 안에서 읽어올 수 있습니다.
 
 참고:
-- [Cron Jobs](https://vercel.com/docs/cron-jobs)
 - [Vercel Blob](https://vercel.com/docs/vercel-blob)
 - [Private Storage](https://vercel.com/docs/storage/vercel-blob/private-storage)
+- [GitHub Actions setup note](/Users/minwestt/Documents/xcode%20prj/SchoolLife/performance-live-vercel/GITHUB_ACTIONS_SETUP.md)
 
 ## 배포 순서
 
@@ -23,6 +23,8 @@ Vercel 공식 문서 기준으로 Cron Jobs는 모든 플랜에서 사용 가능
    권장: `Private` store
 4. 아래 환경변수 등록
 5. 배포
+6. GitHub Actions 시크릿 등록
+7. GitHub Actions 워크플로 활성화
 
 ## 환경변수
 
@@ -101,14 +103,14 @@ Vercel 공식 문서 기준으로 Cron Jobs는 모든 플랜에서 사용 가능
 - `시작 8시간 전`부터 eligible
 - eligible 구간이 겹치는 항목은 한 묶음
 - 지금 eligible이더라도 더 앞의 일정이 아직 8시간 밖이면 기다렸다가 한 번에 시작
-- Cron이 1분마다 묶음을 재계산
+- GitHub Actions가 5분마다 `/api/cron/run` 호출
 - 현재 묶음이 없으면 종료 푸시
 - 현재 묶음이 새로 생기면 start 푸시
 - 같은 묶음이면 update 푸시
 
 ## 제한
 
-- 무료 Vercel은 상주 프로세스가 아니라 Cron 주기 기준으로 움직입니다.
-  그래서 `정확히 초 단위`가 아니라 `대체로 1분 단위`로 맞춰집니다.
+- 무료 Vercel Hobby는 하루 1회보다 자주 Vercel Cron을 직접 돌릴 수 없어서 GitHub Actions를 사용합니다.
+- 그래서 실제 갱신 주기는 `대체로 5분 단위`입니다.
 - 서버가 Live Activity를 시작하려면 앱에서 먼저 토큰을 이 서버에 업로드해야 합니다.
 - APNs 관련 값이 없으면 계산은 되지만 실제 푸시는 보내지지 않습니다.
